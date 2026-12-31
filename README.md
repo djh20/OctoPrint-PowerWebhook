@@ -89,6 +89,17 @@ The plugin does not require a particular webhook receiver; it just needs to resp
 - **Error handling** listens for OctoPrint's `Error` event. The POWER OFF request is sent from a separate thread so the event queue is not blocked. Errors occurring within 10 seconds of a successful POWER OFF are ignored to avoid a duplicate request caused by the power cut itself.
 - **Authentication**: the plugin's simple API endpoints require a logged-in OctoPrint user.
 
+## Releasing
+
+Push a tag that matches `__plugin_version__` in `octoprint_powerwebhook/__init__.py` (and the version in `setup.py`):
+
+```bash
+git tag v0.1.3
+git push origin v0.1.3
+```
+
+The **Release** GitHub Actions workflow runs the tests, builds the wheel and source distribution, and creates a draft GitHub release with both archives attached. Review and publish the draft from the repository's Releases page.
+
 ## License
 
 MIT

@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip build pytest flask requests
+
+      - name: Verify tag matches plugin version
+        run: |
+          version=$(python -c "import re; text = open('octoprint_powerwebhook/__init__.py', encoding='utf-8').read(); print(re.search(r'__plugin_version__\s*=\s*\"([^\"]+)\"', text).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin version $version"
+            exit 1
+          fi
+          echo "Building version $version"
+
+      - name: Run tests
+        run: python -m pytest tests -q
+
+      - name: Build package
+        run: python -m build
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --draft \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
