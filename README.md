@@ -95,7 +95,7 @@ Releases are created manually with the **Release** GitHub Actions workflow:
 
 1. Bump `__plugin_version__` in `octoprint_powerwebhook/__init__.py` and the version in `setup.py` to the same value, commit, and push to `main`.
 2. In GitHub open **Actions > Release > Run workflow** on `main` (or run `gh workflow run release.yml --ref main`).
-3. The workflow checks that it is running on `main`, verifies both version strings match, and fails if tag/release `v<version>` already exists. It then runs the tests, builds the wheel and source distribution, creates tag `v<version>`, and creates a draft GitHub release with both archives attached.
+3. The workflow checks that it is running on `main`, verifies both version strings match, and fails if tag/release `<version>` already exists. It then runs the tests, builds the wheel and source distribution, creates tag `<version>`, and creates a draft GitHub release with both archives attached.
 4. Review and publish the draft from the repository's Releases page.
 
 The workflow does not bump versions itself, and it must be run from `main`.

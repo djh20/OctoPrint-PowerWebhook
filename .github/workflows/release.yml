@@ -44,7 +44,7 @@ jobs:
             echo "Version mismatch: __plugin_version__ is $version but setup.py is $setup_version"
             exit 1
           fi
-          tag="v$version"
+          tag="$version"
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
             echo "Tag $tag already exists"
             exit 1
