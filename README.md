@@ -14,13 +14,15 @@ A small OctoPrint plugin that switches the printer's power supply through a webh
 
 ### Via the OctoPrint plugin manager
 
-Build the plugin archive (or download one from the GitHub releases page):
+In OctoPrint open **Settings > Plugin Manager > Get New Plugins** and use **Install from URL** with:
 
-```bash
-python -m build
+```text
+https://github.com/djh20/OctoPrint-PowerWebhook/archive/main.zip
 ```
 
-Then in OctoPrint open **Settings > Plugin Manager > Get New Plugins** and use **"... from an uploaded file"** to upload `dist/octoprint_powerwebhook-<version>-py3-none-any.whl` (or the `.tar.gz` archive). Restart OctoPrint and configure the plugin under **Settings > Power Webhook**.
+Alternatively, build the plugin archive with `python -m build` and upload `dist/octoprint_powerwebhook-<version>-py3-none-any.whl` (or the `.tar.gz` archive) via **"... from an uploaded file"**.
+
+Restart OctoPrint and configure the plugin under **Settings > Power Webhook**.
 
 ### Into OctoPrint's Python environment
 
@@ -88,17 +90,6 @@ The plugin does not require a particular webhook receiver; it just needs to resp
 - **Idle detection** only triggers while the printer is operational and neither printing nor paused. Sending any non-polling GCODE keeps resetting the timer, and the countdown starts fresh when the printer transitions back to idle (for example after a print finishes). After POWER OFF, the plugin disconnects from the printer so OctoPrint does not stay attached to a powered-down machine.
 - **Error handling** listens for OctoPrint's `Error` event. The POWER OFF request is sent from a separate thread so the event queue is not blocked. Errors occurring within 10 seconds of a successful POWER OFF are ignored to avoid a duplicate request caused by the power cut itself.
 - **Authentication**: the plugin's simple API endpoints require a logged-in OctoPrint user.
-
-## Releasing
-
-Releases are created manually with the **Release** GitHub Actions workflow:
-
-1. Bump `__plugin_version__` in `octoprint_powerwebhook/__init__.py` and the version in `setup.py` to the same value, commit, and push to `main`.
-2. In GitHub open **Actions > Release > Run workflow** on `main` (or run `gh workflow run release.yml --ref main`).
-3. The workflow checks that it is running on `main`, verifies both version strings match, and fails if tag/release `<version>` already exists. It then runs the tests, builds the wheel and source distribution, creates tag `<version>`, and creates a draft GitHub release with both archives attached.
-4. Review and publish the draft from the repository's Releases page.
-
-The workflow does not bump versions itself, and it must be run from `main`.
 
 ## License
 
