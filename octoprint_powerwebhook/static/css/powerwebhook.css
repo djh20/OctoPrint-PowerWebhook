@@ -1,0 +1,35 @@
+.powerwebhook-nav-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.powerwebhook-nav-group .powerwebhook-nav-btn {
+    display: inline-block;
+    padding: 10px 8px;
+    line-height: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.powerwebhook-nav-group .powerwebhook-nav-btn:hover,
+.powerwebhook-nav-group .powerwebhook-nav-btn:focus {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.powerwebhook-nav-group .powerwebhook-nav-on {
+    color: #5cb85c !important;
+}
+
+.powerwebhook-nav-group .powerwebhook-nav-off {
+    color: #d9534f !important;
+}
+
+.powerwebhook-nav-group .powerwebhook-nav-btn.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}

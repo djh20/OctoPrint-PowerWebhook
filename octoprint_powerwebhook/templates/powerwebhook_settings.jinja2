@@ -1,0 +1,46 @@
+<h3>{{ _('Power Webhook') }}</h3>
+
+<div class="control-group">
+    <label class="control-label" for="settings-powerwebhook-webhookUrl">{{ _('Webhook URL') }}</label>
+    <div class="controls">
+        <input type="text" class="input-block-level" id="settings-powerwebhook-webhookUrl"
+               data-bind="value: settings.plugins.powerwebhook.webhook_url"
+               placeholder="http://example.local/power">
+        <span class="help-block">
+            {{ _('The plugin sends HTTP POST requests with a JSON body to this URL. Power on/off requests contain an "action" ("power_on" or "power_off") and a "reason"; error shutdowns also contain "error_message".') }}
+        </span>
+    </div>
+</div>
+
+<div class="control-group">
+    <label class="control-label" for="settings-powerwebhook-connectDelay">{{ _('Connect delay (seconds)') }}</label>
+    <div class="controls">
+        <input type="number" min="0" step="1" class="input-mini" id="settings-powerwebhook-connectDelay"
+               data-bind="value: settings.plugins.powerwebhook.connect_delay">
+        <span class="help-block">
+            {{ _('How long to wait after sending a POWER ON request before connecting to the printer. Default: 10 seconds.') }}
+        </span>
+    </div>
+</div>
+
+<div class="control-group">
+    <label class="control-label" for="settings-powerwebhook-connectTimeout">{{ _('Connection timeout (seconds)') }}</label>
+    <div class="controls">
+        <input type="number" min="1" step="1" class="input-mini" id="settings-powerwebhook-connectTimeout"
+               data-bind="value: settings.plugins.powerwebhook.connect_timeout">
+        <span class="help-block">
+            {{ _('Maximum additional time to wait for the printer connection after the connect delay. Used when holding a print-after-upload request. Default: 60 seconds.') }}
+        </span>
+    </div>
+</div>
+
+<div class="control-group">
+    <label class="control-label" for="settings-powerwebhook-idleTimeout">{{ _('Idle power off (minutes)') }}</label>
+    <div class="controls">
+        <input type="number" min="0" step="1" class="input-mini" id="settings-powerwebhook-idleTimeout"
+               data-bind="value: settings.plugins.powerwebhook.idle_timeout_minutes">
+        <span class="help-block">
+            {{ _('Send POWER OFF after the printer has been idle for this many minutes. GCODE activity resets the timer; standard M105/M27 polling does not. Set to 0 to disable idle power off. Default: 15 minutes.') }}
+        </span>
+    </div>
+</div>
